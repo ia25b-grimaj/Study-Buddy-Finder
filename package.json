@@ -1,0 +1,23 @@
+{
+  "name": "study-buddy-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "M426 Projekt Study Buddy Finder: React (Vite) + Express + SQLite",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "test": "npm test -w server",
+    "db:reset": "npm run db:reset -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

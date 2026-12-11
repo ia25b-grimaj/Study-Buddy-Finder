@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1d1d1f;
+  background: #f6f7f9;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.muted {
+  color: #6b7280;
+}
+
+.error {
+  color: #b42318;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 4px 8px;
+}

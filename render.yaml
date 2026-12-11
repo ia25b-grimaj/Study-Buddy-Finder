@@ -1,0 +1,14 @@
+# Deployment auf Render: erst ab Sprint 2 verwenden (siehe README, «Deployment»).
+# Render liest diese Datei, wenn Sie im Dashboard «New → Blueprint» wählen und das Repo verbinden.
+# Express liefert das gebaute Frontend mit aus. Es gibt nur einen Dienst.
+services:
+  - type: web
+    name: study-buddy-finder
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
