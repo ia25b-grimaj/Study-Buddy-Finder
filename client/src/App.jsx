@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import Subjects from './pages/Subjects.jsx';
+import CreateSession from './pages/CreateSession.jsx';
 import Register from './pages/Register.jsx';
 import Login from './pages/Login.jsx';
 
-// Startseite. Neue Seiten als eigene Komponenten in src/pages anlegen.
+// Startseite und Navigation.
 export default function App() {
-  const [page, setPage] = useState('subjects');
+  // Formular direkt über den URL-Pfad /sessions/create oder über die Navigation öffnen.
+  const initialPage = window.location.pathname === '/sessions/create' ? 'create-session' : 'subjects';
+  const [page, setPage] = useState(initialPage);
   const [notice, setNotice] = useState('');
   const [currentUser, setCurrentUser] = useState(null);
 
@@ -35,6 +38,9 @@ export default function App() {
           <button type="button" onClick={() => setPage('subjects')}>
             Fächer
           </button>
+          <button type="button" onClick={() => { setNotice(''); setPage('create-session'); }}>
+            Lernsession erstellen
+          </button>
           {currentUser ? (
             <>
               <span className="muted">Eingeloggt als {currentUser.email}</span>
@@ -55,6 +61,7 @@ export default function App() {
         </nav>
       </header>
       {notice && <p className="success">{notice}</p>}
+      {page === 'create-session' && <CreateSession />}
       {page === 'register' && <Register onSuccess={handleRegisterSuccess} />}
       {page === 'login' && <Login onSuccess={handleLoginSuccess} />}
       {page === 'subjects' && <Subjects />}
