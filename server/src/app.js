@@ -3,6 +3,7 @@ import express from 'express';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { subjectsRouter } from './routes/subjects.js';
+import { sessionsRouter } from './routes/sessions.js';
 
 export function createApp(db) {
   const app = express();
@@ -10,6 +11,8 @@ export function createApp(db) {
 
   // API: neue Routen hier anhängen
   app.use('/api/subjects', subjectsRouter(db));
+  // API für Lernsessions registrieren.
+  app.use('/api/sessions', sessionsRouter(db));
 
   // Produktion (z. B. Render): Express liefert auch das gebaute React-Frontend aus.
   const dist = fileURLToPath(new URL('../../client/dist', import.meta.url));
