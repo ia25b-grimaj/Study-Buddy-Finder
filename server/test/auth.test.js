@@ -1,4 +1,4 @@
-// Tests für die Registrierungs-Route (POST /api/auth/register).
+// Tests für die Auth-Routen (POST /api/auth/register und POST /api/auth/login).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.js';
@@ -73,4 +73,50 @@ test('POST /api/auth/register mit bereits vergebener E-Mail gibt 409', async () 
     body: JSON.stringify({ email: 'Anna@Beispiel.ch', password: 'MeinPasswort1!' }),
   });
   assert.equal(res.status, 409);
+});
+
+test('POST /api/auth/login mit gültigen Zugangsdaten gibt 200 und User-Daten zurück', async () => {
+  const res = await fetch(`${base}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'Anna@Beispiel.ch', password: 'DemoUser1!' }),
+  });
+
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.email, 'anna@beispiel.ch');
+  assert.equal(typeof body.id, 'number');
+  assert.equal(body.password_hash, undefined);
+});
+
+test('POST /api/auth/login gibt bei falschem Passwort und unbekannter E-Mail dieselbe 401-Meldung', async () => {
+  const resFalschesPasswort = await fetch(`${base}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'anna@beispiel.ch', password: 'FalschesPasswort1!' }),
+  });
+
+  const resUnbekannteEmail = await fetch(`${base}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: 'unbekannt@beispiel.ch', password: 'DemoUser1!' }),
+  });
+
+  assert.equal(resFalschesPasswort.status, 401);
+  assert.equal(resUnbekannteEmail.status, 401);
+
+  const bodyFalschesPasswort = await resFalschesPasswort.json();
+  const bodyUnbekannteEmail = await resUnbekannteEmail.json();
+
+  // Beide Fälle müssen exakt dieselbe Fehlermeldung liefern (kein Hinweis auf das falsche Feld)
+  assert.equal(bodyFalschesPasswort.error, bodyUnbekannteEmail.error);
+});
+
+test('POST /api/auth/login mit fehlenden Eingaben gibt 401', async () => {
+  const res = await fetch(`${base}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: '', password: '' }),
+  });
+  assert.equal(res.status, 401);
 });
