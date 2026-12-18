@@ -24,3 +24,21 @@ button {
   font: inherit;
   padding: 4px 8px;
 }
+
+nav {
+  display: flex;
+  gap: 8px;
+}
+
+.card {
+  margin-bottom: 12px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.card h3,
+.card p {
+  margin: 0 0 4px;
+}
