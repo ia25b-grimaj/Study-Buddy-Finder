@@ -73,7 +73,7 @@ function seed(db) {
   for (const name of SEED_SUBJECTS) insert.run(name);
 }
 
-// Erstellt eine Beispiel-Lernsession, falls die Tabelle noch leer ist.
+// Erstellt ein paar Beispiel-Lernsessions, falls die Tabelle noch leer ist.
 function seedLearnSessions(db) {
   const { count } = db.prepare('SELECT COUNT(*) AS count FROM learnsession').get();
   if (count > 0) return;
@@ -93,14 +93,38 @@ function seedLearnSessions(db) {
   `);
 
   insert.run(
-      'Gemeinsam JavaScript lernen',
-      'Programmieren',
-      '2026-12-20',
-      '14:00',
-      '16:00',
-      'Deutsch',
-      'Raum 204',
-      'Wir lernen gemeinsam JavaScript und lösen Übungsaufgaben.',
-      5
+    'Gemeinsam JavaScript lernen',
+    'Programmieren',
+    '2026-12-20',
+    '14:00',
+    '16:00',
+    'Deutsch',
+    'Raum 204',
+    'Wir lernen gemeinsam JavaScript und lösen Übungsaufgaben.',
+    5
+  );
+
+  insert.run(
+    'Mathematik Prüfungsvorbereitung',
+    'Mathematik',
+    '2026-12-21',
+    '10:00',
+    '12:00',
+    'Deutsch',
+    'Bibliothek',
+    'Wir üben gemeinsam Algebra und Gleichungen.',
+    4
+  );
+
+  insert.run(
+    'English Speaking Practice',
+    'Englisch',
+    '2026-12-22',
+    '16:00',
+    '17:30',
+    'Englisch',
+    'Online',
+    'Lockere Gesprächsrunde auf Englisch.',
+    6
   );
 }
