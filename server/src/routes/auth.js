@@ -1,8 +1,9 @@
-// Auth-Routen: Registrierung neuer Lernender.
+// Auth-Routen: Registrierung und Login von Lernenden.
 import { Router } from 'express';
-import { hashPassword } from '../password.js';
+import { hashPassword, verifyPassword } from '../password.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const LOGIN_ERROR = 'E-Mail oder Passwort ist falsch';
 
 // Prüft, ob das Passwort alle Sicherheitsregeln erfüllt:
 // mind. 8 Zeichen, mindestens ein Buchstabe, eine Zahl und ein Sonderzeichen.
@@ -44,6 +45,27 @@ export function authRouter(db) {
       .run(email, passwordHash);
 
     res.status(201).json({ id: Number(lastInsertRowid), email });
+  });
+
+  // POST /api/auth/login: Zugangsdaten prüfen, Body { "email", "password" }
+  router.post('/login', (req, res) => {
+    const email = String(req.body?.email ?? '').trim().toLowerCase();
+    const password = String(req.body?.password ?? '');
+
+    if (!email || !password) {
+      return res.status(401).json({ error: LOGIN_ERROR });
+    }
+
+    const user = db
+      .prepare('SELECT id, email, password_hash FROM users WHERE email = ?')
+      .get(email);
+
+    // Einheitliche Fehlermeldung: nicht verraten, ob E-Mail oder Passwort falsch war.
+    if (!user || !verifyPassword(password, user.password_hash)) {
+      return res.status(401).json({ error: LOGIN_ERROR });
+    }
+
+    res.json({ id: user.id, email: user.email });
   });
 
   return router;
