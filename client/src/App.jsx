@@ -1,14 +1,23 @@
 import Subjects from './pages/Subjects.jsx';
+import CreateSession from './pages/CreateSession.jsx';
 
-// Startseite. Neue Seiten als eigene Komponenten in src/pages anlegen.
+// Startseite und Navigation.
 export default function App() {
-  return (
-    <main className="container">
-      <header>
-        <h1>Study Buddy Finder</h1>
-        <p className="muted">Team: [Teamname eintragen]</p>
-      </header>
-      <Subjects />
-    </main>
-  );
+    const path = window.location.pathname;
+
+    return (
+        <main className="container">
+            <header>
+                <h1>Study Buddy Finder</h1>
+                <p className="muted">Team: [Teamname eintragen]</p>
+            </header>
+
+            {/* Formular über den URL-Pfad öffnen. */}
+            {path === '/sessions/create' ? (
+                <CreateSession />
+            ) : (
+                <Subjects />
+            )}
+        </main>
+    );
 }
