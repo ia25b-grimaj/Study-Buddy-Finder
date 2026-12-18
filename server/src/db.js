@@ -12,8 +12,8 @@ import { hashPassword } from './password.js';
 // Schema: Hier kommen neue Tabellen dazu. Pro Story nur die Tabellen, die sie braucht.
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS subjects (
-                                        id   INTEGER PRIMARY KEY AUTOINCREMENT,
-                                        name TEXT NOT NULL UNIQUE
+    id   INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
   );
 
   CREATE TABLE IF NOT EXISTS users (
