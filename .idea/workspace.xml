@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="24490e80-bdec-4a91-abfe-e959e8bb5b07" name="Changes" comment="" />
+    <list default="true" id="24490e80-bdec-4a91-abfe-e959e8bb5b07" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -13,45 +16,42 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="repoSetup" />
+        <entry key="$PROJECT_DIR$" value="main" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "ia25b-grimaj"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;ia25b-grimaj&quot;
   }
-}]]></component>
-  <component name="GithubDefaultAccount">
-    <option name="defaultAccountId" value="7e8360f0-75cc-40fe-a3ed-f6741a4d20ad" />
-  </component>
+}</component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/ia25b-grimaj/Study-Buddy-Finder.git",
-    "accountId": "7e8360f0-75cc-40fe-a3ed-f6741a4d20ad"
+    "accountId": "a84f10da-c5d6-4572-ae25-18dc1017b1d0"
   }
 }]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="2.406846897102856" />
-      <entry key="MS500" value="4.571555769570049" />
-      <entry key="S2" value="7.073499888554884" />
-      <entry key="S5" value="8.117769534534794" />
-      <entry key="S10" value="8.632598022731502" />
-      <entry key="S30" value="10.180808641241171" />
-      <entry key="S60" value="11.50846520267453" />
-      <entry key="M2" value="12.583472473562717" />
-      <entry key="M5" value="14.862982670447517" />
-      <entry key="M10" value="21.262430118518086" />
-      <entry key="M15" value="27.744372898030992" />
-      <entry key="M30" value="40.821553381356246" />
-      <entry key="H1" value="52.131419204032774" />
-      <entry key="H2" value="59.70730350718908" />
-      <entry key="H4" value="64.11394459012051" />
-      <entry key="D1" value="68.14996963353032" />
-      <entry key="W1" value="68.87765990018539" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000132798041" />
+      <entry key="S10" value="1.000318438967943" />
+      <entry key="S30" value="1.3167896973500979" />
+      <entry key="S60" value="3.3902113766884474" />
+      <entry key="M2" value="9.016546840529664" />
+      <entry key="M5" value="19.78935716282864" />
+      <entry key="M10" value="30.398466749771995" />
+      <entry key="M15" value="38.56960206955068" />
+      <entry key="M30" value="54.17174509237192" />
+      <entry key="H1" value="67.631974035361" />
+      <entry key="H2" value="76.73058597219612" />
+      <entry key="H4" value="82.05933076810432" />
+      <entry key="D1" value="86.9640606944719" />
+      <entry key="W1" value="87.85083992493618" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -73,29 +73,29 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="2.3061536857159237" />
-      <entry key="MS500" value="4.5318679744038795" />
-      <entry key="S2" value="7.0592552862252465" />
-      <entry key="S5" value="8.111397699819037" />
-      <entry key="S10" value="8.62924160836348" />
-      <entry key="S30" value="10.179496754941736" />
-      <entry key="S60" value="11.507724321957037" />
-      <entry key="M2" value="12.583067475194046" />
-      <entry key="M5" value="14.862788295479488" />
-      <entry key="M10" value="21.262277054561487" />
-      <entry key="M15" value="27.744227051772217" />
-      <entry key="M30" value="40.82143010315781" />
-      <entry key="H1" value="52.13133337136494" />
-      <entry key="H2" value="59.70725200338377" />
-      <entry key="H4" value="64.11391626413292" />
-      <entry key="D1" value="68.14996451210587" />
-      <entry key="W1" value="68.87765915813603" />
+      <entry key="MS100" value="0.9012504626108302" />
+      <entry key="MS500" value="0.9794202975869268" />
+      <entry key="S2" value="0.9948148855014217" />
+      <entry key="S5" value="0.9979227322432803" />
+      <entry key="S10" value="0.9992788281099277" />
+      <entry key="S30" value="1.3163062788343856" />
+      <entry key="S60" value="3.3896000085854125" />
+      <entry key="M2" value="9.015838799821019" />
+      <entry key="M5" value="19.788815537981456" />
+      <entry key="M10" value="30.39808671382992" />
+      <entry key="M15" value="38.569292148846586" />
+      <entry key="M30" value="54.17153124106924" />
+      <entry key="H1" value="67.63183924483342" />
+      <entry key="H2" value="76.73050861774021" />
+      <entry key="H4" value="82.05928908586739" />
+      <entry key="D1" value="86.96405327761678" />
+      <entry key="W1" value="87.8508388531277" />
     </decayedShown>
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7,
-  "fromUser": false
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NKjXqxQDeSM0rrzOh7a7JSxw8k" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -105,7 +105,10 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "register",
+    "javascript.preferred.runtime.type.id": "node",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Codes/Java/StudyBuddyFinder",
     "node.js.detected.package.eslint": "true",
@@ -124,8 +127,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
-        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-IU-263.8311.190" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-WS-263.8311.213" />
       </set>
     </attachedChunks>
   </component>
@@ -136,6 +138,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1797002695572</updated>
+      <workItem from="1797598452297" duration="2031000" />
     </task>
     <servers />
   </component>
