@@ -23,6 +23,24 @@ const SCHEMA = `
     created_at    TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 
+  -- Zeiten als ISO-Text in UTC, z. B. 2026-12-18T13:00:00.000Z.
+  -- So lassen sie sich mit < und > vergleichen und sortieren.
+  CREATE TABLE IF NOT EXISTS sessions (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    title      TEXT NOT NULL,
+    subject_id INTEGER NOT NULL REFERENCES subjects(id),
+    starts_at  TEXT NOT NULL,
+    ends_at    TEXT NOT NULL,
+    location   TEXT NOT NULL
+  );
+
+  -- Eine Zeile pro Person und Session. Die Teilnehmerzahl wird daraus gezählt.
+  CREATE TABLE IF NOT EXISTS session_participants (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id INTEGER NOT NULL REFERENCES sessions(id),
+    name       TEXT NOT NULL
+  );
+
   CREATE TABLE IF NOT EXISTS learnsession (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT NOT NULL,
@@ -46,6 +64,16 @@ const SEED_USERS = [
   { email: 'anna@beispiel.ch', password: 'DemoUser1!' },
   { email: 'luca@beispiel.ch', password: 'DemoUser2!' },
 ];
+
+// startInHours ist relativ zum Moment, in dem die Beispieldaten entstehen. Mit festen
+// Daten wären bald alle Sessions vorbei. Die vergangene Session zeigt, dass der Filter wirkt.
+const SEED_SESSIONS = [
+  { title: 'Vergangene Session', subject: 'Englisch', startInHours: -48, location: 'Online', participants: ['Person A'] },
+  { title: 'Gleichungen üben', subject: 'Mathematik', startInHours: 0, location: 'Bibliothek', participants: ['Person A', 'Person B'] },
+  { title: 'React Grundlagen', subject: 'Programmieren', startInHours: 24, location: 'Zimmer 204', participants: ['Person A', 'Person B', 'Person C'] },
+  { title: 'Vocabulary Unit 5', subject: 'Englisch', startInHours: 72, location: 'Online', participants: [] },
+];
+const SEED_SESSION_HOURS = 2; // Dauer jeder Beispielsession
 
 // Öffnet die Datenbank und macht sie bereit. Wird beim Start des Servers aufgerufen
 // (src/index.js) und in den Tests (dort mit ':memory:').
@@ -72,26 +100,32 @@ export function openDb(file = process.env.DB_FILE ?? 'data/app.db') {
 
   // Beispieldaten einfüllen, aber nur in leere Tabellen (siehe seed).
   seed(db);
-  seedLearnSessions(db);
 
   return db;
 }
 
+function seed(db) {
+  seedSubjects(db);
+  seedUsers(db);
+  seedSessions(db); // nach den Fächern, weil jede Session auf ein Fach verweist
+  seedLearnSessions(db);
+}
+
 // Füllt die Tabelle nur, wenn sie leer ist. Eigene Daten werden nie überschrieben.
 // Auf Render startet die DB nach jedem Deploy leer und bekommt so wieder die Beispieldaten.
-function seed(db) {
-  const { count: subjectCount } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
-  if (subjectCount === 0) {
-    const insertSubject = db.prepare('INSERT INTO subjects (name) VALUES (?)');
-    for (const name of SEED_SUBJECTS) insertSubject.run(name);
-  }
+function seedSubjects(db) {
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
+  if (count > 0) return;
+  const insert = db.prepare('INSERT INTO subjects (name) VALUES (?)');
+  for (const name of SEED_SUBJECTS) insert.run(name);
+}
 
-  const { count: userCount } = db.prepare('SELECT COUNT(*) AS count FROM users').get();
-  if (userCount === 0) {
-    const insertUser = db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)');
-    for (const user of SEED_USERS) {
-      insertUser.run(user.email, hashPassword(user.password));
-    }
+function seedUsers(db) {
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM users').get();
+  if (count > 0) return;
+  const insert = db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)');
+  for (const user of SEED_USERS) {
+    insert.run(user.email, hashPassword(user.password));
   }
 }
 
@@ -115,14 +149,37 @@ function seedLearnSessions(db) {
   `);
 
   insert.run(
-      'Gemeinsam JavaScript lernen',
-      'Programmieren',
-      '2026-12-20',
-      '14:00',
-      '16:00',
-      'Deutsch',
-      'Raum 204',
-      'Wir lernen gemeinsam JavaScript und lösen Übungsaufgaben.',
-      5
+    'Gemeinsam JavaScript lernen',
+    'Programmieren',
+    '2026-12-20',
+    '14:00',
+    '16:00',
+    'Deutsch',
+    'Raum 204',
+    'Wir lernen gemeinsam JavaScript und lösen Übungsaufgaben.',
+    5,
   );
+}
+
+// Gleiches Prinzip für die Lernsessions und ihre Teilnehmenden.
+function seedSessions(db) {
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM sessions').get();
+  if (count > 0) return;
+  const insertSession = db.prepare(
+      `INSERT INTO sessions (title, subject_id, starts_at, ends_at, location)
+     VALUES (?, (SELECT id FROM subjects WHERE name = ?), ?, ?, ?)`,
+  );
+  const insertParticipant = db.prepare('INSERT INTO session_participants (session_id, name) VALUES (?, ?)');
+
+  for (const s of SEED_SESSIONS) {
+    const start = new Date();
+    start.setHours(start.getHours() + s.startInHours, 0, 0, 0); // auf die volle Stunde
+    const end = new Date(start);
+    end.setHours(end.getHours() + SEED_SESSION_HOURS);
+
+    const { lastInsertRowid } = insertSession.run(
+        s.title, s.subject, start.toISOString(), end.toISOString(), s.location,
+    );
+    for (const name of s.participants) insertParticipant.run(lastInsertRowid, name);
+  }
 }

@@ -12,7 +12,6 @@ export function createApp(db) {
 
   // API: neue Routen hier anhängen
   app.use('/api/subjects', subjectsRouter(db));
-  // API für Lernsessions registrieren.
   app.use('/api/sessions', sessionsRouter(db));
   app.use('/api/auth', authRouter(db));
 
