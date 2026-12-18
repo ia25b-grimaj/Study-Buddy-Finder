@@ -1,7 +1,9 @@
+
 // Datenbank: SQLite, direkt in Node eingebaut (node:sqlite, ab Node 22.13).
 // Die Datei liegt in server/data/app.db und ist nicht im Git (siehe .gitignore).
 // Jede Person hat ihre eigene app.db mit eigenen Testdaten. Geteilt werden nur
 // SCHEMA und Beispieldaten in dieser Datei. Zurücksetzen: npm run db:reset
+
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
@@ -19,6 +21,20 @@ const SCHEMA = `
     email         TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
     created_at    TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  );
+
+  CREATE TABLE IF NOT EXISTS learnsession (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    language TEXT NOT NULL,
+    location TEXT,
+    online_link TEXT,
+    description TEXT,
+    max_participants INTEGER
   );
 `;
 
@@ -56,10 +72,12 @@ export function openDb(file = process.env.DB_FILE ?? 'data/app.db') {
 
   // Beispieldaten einfüllen, aber nur in leere Tabellen (siehe seed).
   seed(db);
+  seedLearnSessions(db);
+
   return db;
 }
 
-// Füllt Tabellen nur, wenn sie leer sind. Eigene Daten werden nie überschrieben.
+// Füllt die Tabelle nur, wenn sie leer ist. Eigene Daten werden nie überschrieben.
 // Auf Render startet die DB nach jedem Deploy leer und bekommt so wieder die Beispieldaten.
 function seed(db) {
   const { count: subjectCount } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
@@ -75,4 +93,36 @@ function seed(db) {
       insertUser.run(user.email, hashPassword(user.password));
     }
   }
+}
+
+// Erstellt eine Beispiel-Lernsession, falls die Tabelle noch leer ist.
+function seedLearnSessions(db) {
+  const { count } = db.prepare('SELECT COUNT(*) AS count FROM learnsession').get();
+  if (count > 0) return;
+
+  const insert = db.prepare(`
+    INSERT INTO learnsession (
+      title,
+      subject,
+      date,
+      start_time,
+      end_time,
+      language,
+      location,
+      description,
+      max_participants
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  insert.run(
+      'Gemeinsam JavaScript lernen',
+      'Programmieren',
+      '2026-12-20',
+      '14:00',
+      '16:00',
+      'Deutsch',
+      'Raum 204',
+      'Wir lernen gemeinsam JavaScript und lösen Übungsaufgaben.',
+      5
+  );
 }
