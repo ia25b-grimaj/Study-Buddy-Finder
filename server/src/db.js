@@ -8,9 +8,18 @@ import { dirname } from 'node:path';
 
 // Schema: Hier kommen neue Tabellen dazu. Pro Story nur die Tabellen, die sie braucht.
 const SCHEMA = `
-  CREATE TABLE IF NOT EXISTS subjects (
-    id   INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL UNIQUE
+  CREATE TABLE IF NOT EXISTS learnsession (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    language TEXT NOT NULL,
+    location TEXT,
+    online_link TEXT,
+    description TEXT,
+    max_participants INTEGER
   );
 `;
 
