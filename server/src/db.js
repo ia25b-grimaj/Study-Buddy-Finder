@@ -7,12 +7,20 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { hashPassword } from './password.js';
 
 // Schema: Hier kommen neue Tabellen dazu. Pro Story nur die Tabellen, die sie braucht.
 const SCHEMA = `
   CREATE TABLE IF NOT EXISTS subjects (
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL UNIQUE
+  );
+
+  CREATE TABLE IF NOT EXISTS users (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    email         TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    created_at    TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
   );
 
   CREATE TABLE IF NOT EXISTS learnsession (
@@ -34,6 +42,10 @@ const SCHEMA = `
 // Daten, die das ganze Team braucht (z. B. für die Demo im Review), gehören hierher
 // und nicht in die Datei app.db. So kommen sie über Git auf alle Laptops und auf Render.
 const SEED_SUBJECTS = ['Mathematik', 'Englisch', 'Allgemeinbildung', 'Programmieren'];
+const SEED_USERS = [
+  { email: 'anna@beispiel.ch', password: 'DemoUser1!' },
+  { email: 'luca@beispiel.ch', password: 'DemoUser2!' },
+];
 
 // Öffnet die Datenbank und macht sie bereit. Wird beim Start des Servers aufgerufen
 // (src/index.js) und in den Tests (dort mit ':memory:').
@@ -66,11 +78,21 @@ export function openDb(file = process.env.DB_FILE ?? 'data/app.db') {
 }
 
 // Füllt die Tabelle nur, wenn sie leer ist. Eigene Daten werden nie überschrieben.
+// Auf Render startet die DB nach jedem Deploy leer und bekommt so wieder die Beispieldaten.
 function seed(db) {
-  const { count } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
-  if (count > 0) return;
-  const insert = db.prepare('INSERT INTO subjects (name) VALUES (?)');
-  for (const name of SEED_SUBJECTS) insert.run(name);
+  const { count: subjectCount } = db.prepare('SELECT COUNT(*) AS count FROM subjects').get();
+  if (subjectCount === 0) {
+    const insertSubject = db.prepare('INSERT INTO subjects (name) VALUES (?)');
+    for (const name of SEED_SUBJECTS) insertSubject.run(name);
+  }
+
+  const { count: userCount } = db.prepare('SELECT COUNT(*) AS count FROM users').get();
+  if (userCount === 0) {
+    const insertUser = db.prepare('INSERT INTO users (email, password_hash) VALUES (?, ?)');
+    for (const user of SEED_USERS) {
+      insertUser.run(user.email, hashPassword(user.password));
+    }
+  }
 }
 
 // Erstellt eine Beispiel-Lernsession, falls die Tabelle noch leer ist.

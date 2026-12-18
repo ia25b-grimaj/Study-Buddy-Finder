@@ -19,6 +19,29 @@ body {
   color: #b42318;
 }
 
+.success {
+  color: #067647;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 360px;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
 input,
 button {
   font: inherit;
